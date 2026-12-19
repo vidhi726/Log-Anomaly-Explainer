@@ -12,7 +12,8 @@
     "backend": {
       "root": "backend",
       "framework": "express",
-      "buildCommand": "rm -rf dist && npx tsc --noEmit && npx esbuild app/main.ts --bundle --platform=node --format=cjs --packages=external --outfile=dist/main.js"
+      "entrypoint": "server.cjs",
+      "buildCommand": "rm -rf dist && npx tsc --noEmit && npx esbuild app/main.ts --bundle --platform=node --format=cjs --packages=external --outfile=server.cjs"
     }
   },
   "rewrites": [
