@@ -1,10 +1,44 @@
+"use strict";
+var __create = Object.create;
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __getProtoOf = Object.getPrototypeOf;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __export = (target, all) => {
+  for (var name in all)
+    __defProp(target, name, { get: all[name], enumerable: true });
+};
+var __copyProps = (to, from, except, desc) => {
+  if (from && typeof from === "object" || typeof from === "function") {
+    for (let key of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key) && key !== except)
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+  }
+  return to;
+};
+var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
+  // If the importer is in node compatibility mode or this is not an ESM
+  // file that has been converted to a CommonJS file using a Babel-
+  // compatible transform (i.e. "__esModule" has not been set), then set
+  // "default" to the CommonJS "module.exports" for node compatibility.
+  isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
+  mod
+));
+var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
 // backend/app/main.ts
-import express from "express";
-import cors from "cors";
+var main_exports = {};
+__export(main_exports, {
+  default: () => main_default
+});
+module.exports = __toCommonJS(main_exports);
+var import_express6 = __toESM(require("express"), 1);
+var import_cors = __toESM(require("cors"), 1);
 
 // backend/app/database/db.ts
-import pg from "pg";
-var { Pool } = pg;
+var import_pg = __toESM(require("pg"), 1);
+var { Pool } = import_pg.default;
 var connectionString = process.env.DATABASE_URL || "postgresql://neondb_owner:npg_InQo0qi3SNYf@ep-cool-bread-az9q0c90-pooler.c-3.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require";
 var pool = new Pool({
   connectionString,
@@ -178,11 +212,11 @@ function generateMockLog() {
 }
 
 // backend/app/routes/authRoutes.ts
-import { Router } from "express";
-import jwt2 from "jsonwebtoken";
+var import_express = require("express");
+var import_jsonwebtoken2 = __toESM(require("jsonwebtoken"), 1);
 
 // backend/app/middleware/auth.ts
-import jwt from "jsonwebtoken";
+var import_jsonwebtoken = __toESM(require("jsonwebtoken"), 1);
 var JWT_SECRET = process.env.JWT_SECRET || "enterprise_log_anomaly_secret_key_2026";
 var authenticateToken = (req, res, next) => {
   const authHeader = req.headers["authorization"];
@@ -191,7 +225,7 @@ var authenticateToken = (req, res, next) => {
     return res.status(401).json({ error: "Authentication required" });
   }
   try {
-    const decoded = jwt.verify(token, JWT_SECRET);
+    const decoded = import_jsonwebtoken.default.verify(token, JWT_SECRET);
     req.user = decoded;
     next();
   } catch {
@@ -200,7 +234,7 @@ var authenticateToken = (req, res, next) => {
 };
 
 // backend/app/routes/authRoutes.ts
-var router = Router();
+var router = (0, import_express.Router)();
 var JWT_SECRET2 = process.env.JWT_SECRET || "enterprise_log_anomaly_secret_key_2026";
 router.post("/login", (req, res) => {
   const { email, password, role } = req.body;
@@ -218,7 +252,7 @@ router.post("/login", (req, res) => {
     };
     state.users.push(user);
   }
-  const token = jwt2.sign({ id: user.id, name: user.name, email: user.email, role: user.role }, JWT_SECRET2, { expiresIn: "24h" });
+  const token = import_jsonwebtoken2.default.sign({ id: user.id, name: user.name, email: user.email, role: user.role }, JWT_SECRET2, { expiresIn: "24h" });
   res.json({ token, user, message: "Authentication successful" });
 });
 router.post("/register", (req, res) => {
@@ -241,7 +275,7 @@ router.post("/register", (req, res) => {
     avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=150"
   };
   state.users.push(newUser);
-  const token = jwt2.sign(
+  const token = import_jsonwebtoken2.default.sign(
     { id: newUser.id, name: newUser.name, email: newUser.email, role: newUser.role },
     JWT_SECRET2,
     { expiresIn: "24h" }
@@ -258,17 +292,17 @@ router.get("/me", authenticateToken, (req, res) => {
 var authRoutes_default = router;
 
 // backend/app/routes/incidentRoutes.ts
-import { Router as Router2 } from "express";
+var import_express2 = require("express");
 
 // backend/app/rag/geminiRAG.ts
-import { GoogleGenAI, Type } from "@google/genai";
+var import_genai = require("@google/genai");
 var getGeminiClient = () => {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     console.warn("GEMINI_API_KEY environment variable is not set. Falling back to rule-based fallback analysis.");
     return null;
   }
-  return new GoogleGenAI({ apiKey });
+  return new import_genai.GoogleGenAI({ apiKey });
 };
 async function generateIncidentRAGExplanation(incident, historicalKnowledge) {
   const ai = getGeminiClient();
@@ -325,35 +359,35 @@ Provide realistic, concrete bash or kubectl commands for remediation steps.
         systemInstruction: "You are an expert DevOps/SRE AI agent. Synthesize log templates, causal topology, and vector-retrieved incidents into precise root causes and prioritized remediation commands.",
         responseMimeType: "application/json",
         responseSchema: {
-          type: Type.OBJECT,
+          type: import_genai.Type.OBJECT,
           properties: {
-            rootCause: { type: Type.STRING, description: "Concise 1-2 sentence technical root cause explanation." },
-            confidenceScore: { type: Type.NUMBER, description: "Confidence score between 0.0 and 1.0 based on evidence strength." },
+            rootCause: { type: import_genai.Type.STRING, description: "Concise 1-2 sentence technical root cause explanation." },
+            confidenceScore: { type: import_genai.Type.NUMBER, description: "Confidence score between 0.0 and 1.0 based on evidence strength." },
             supportingEvidence: {
-              type: Type.ARRAY,
-              items: { type: Type.STRING },
+              type: import_genai.Type.ARRAY,
+              items: { type: import_genai.Type.STRING },
               description: "List of specific facts/log signatures/graph metrics supporting this conclusion."
             },
             affectedServices: {
-              type: Type.ARRAY,
-              items: { type: Type.STRING },
+              type: import_genai.Type.ARRAY,
+              items: { type: import_genai.Type.STRING },
               description: "List of all impacted microservices or components."
             },
             remediationSteps: {
-              type: Type.ARRAY,
+              type: import_genai.Type.ARRAY,
               items: {
-                type: Type.OBJECT,
+                type: import_genai.Type.OBJECT,
                 properties: {
-                  step: { type: Type.INTEGER },
-                  action: { type: Type.STRING },
-                  command: { type: Type.STRING },
-                  risk: { type: Type.STRING, description: "LOW, MEDIUM, or HIGH" }
+                  step: { type: import_genai.Type.INTEGER },
+                  action: { type: import_genai.Type.STRING },
+                  command: { type: import_genai.Type.STRING },
+                  risk: { type: import_genai.Type.STRING, description: "LOW, MEDIUM, or HIGH" }
                 },
                 required: ["step", "action", "risk"]
               }
             },
-            causalChainSummary: { type: Type.STRING, description: "Short flow diagram text e.g. A -> B -> C." },
-            impactAssessment: { type: Type.STRING, description: "Quantified user/business impact assessment." }
+            causalChainSummary: { type: import_genai.Type.STRING, description: "Short flow diagram text e.g. A -> B -> C." },
+            impactAssessment: { type: import_genai.Type.STRING, description: "Quantified user/business impact assessment." }
           },
           required: ["rootCause", "confidenceScore", "supportingEvidence", "affectedServices", "remediationSteps", "causalChainSummary", "impactAssessment"]
         }
@@ -410,7 +444,7 @@ function generateFallbackExplanation(incident, historicalKnowledge) {
 }
 
 // backend/app/routes/incidentRoutes.ts
-var router2 = Router2();
+var router2 = (0, import_express2.Router)();
 router2.get("/", (req, res) => {
   const { status, severity, service } = req.query;
   let list = [...state.incidents];
@@ -477,8 +511,8 @@ router2.post("/:id/feedback", authenticateToken, (req, res) => {
 var incidentRoutes_default = router2;
 
 // backend/app/routes/logRoutes.ts
-import { Router as Router3 } from "express";
-var router3 = Router3();
+var import_express3 = require("express");
+var router3 = (0, import_express3.Router)();
 router3.get("/", (req, res) => {
   const { service, level, search, anomaliesOnly, limit } = req.query;
   let filtered = [...state.logs];
@@ -586,8 +620,8 @@ router3.post("/upload", (req, res) => {
 var logRoutes_default = router3;
 
 // backend/app/routes/knowledgeRoutes.ts
-import { Router as Router4 } from "express";
-var router4 = Router4();
+var import_express4 = require("express");
+var router4 = (0, import_express4.Router)();
 router4.get("/historical", (req, res) => {
   const { q } = req.query;
   if (!q) {
@@ -603,8 +637,8 @@ router4.get("/historical", (req, res) => {
 var knowledgeRoutes_default = router4;
 
 // backend/app/routes/adminRoutes.ts
-import { Router as Router5 } from "express";
-var router5 = Router5();
+var import_express5 = require("express");
+var router5 = (0, import_express5.Router)();
 router5.get("/stats", (req, res) => {
   const activeIncidents = state.incidents.filter((i) => i.status === "ACTIVE" || i.status === "INVESTIGATING");
   const p1Count = state.incidents.filter((i) => i.severity === "P1-CRITICAL").length;
@@ -650,10 +684,10 @@ var adminRoutes_default = router5;
 
 // backend/app/main.ts
 var PORT = parseInt(process.env.PORT || "3000", 10);
-var app = express();
-app.use(cors());
-app.use(express.json({ limit: "10mb" }));
-app.use(express.urlencoded({ extended: true, limit: "10mb" }));
+var app = (0, import_express6.default)();
+app.use((0, import_cors.default)());
+app.use(import_express6.default.json({ limit: "10mb" }));
+app.use(import_express6.default.urlencoded({ extended: true, limit: "10mb" }));
 var dbInitPromise = null;
 app.use(async (_req, _res, next) => {
   if (!dbInitPromise) {
@@ -680,6 +714,3 @@ if (!process.env.VERCEL) {
   });
 }
 var main_default = app;
-export {
-  main_default as default
-};

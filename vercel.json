@@ -12,7 +12,7 @@
     "backend": {
       "root": "backend",
       "framework": "express",
-      "entrypoint": "api/index.mjs",
+      "entrypoint": "api/index.cjs",
       "buildCommand": "npm run build"
     }
   },
