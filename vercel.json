@@ -12,7 +12,8 @@
     "backend": {
       "root": "backend",
       "framework": "express",
-      "entrypoint": "app/main.ts"
+      "entrypoint": "api/index.mjs",
+      "buildCommand": "npm run build"
     }
   },
   "rewrites": [
