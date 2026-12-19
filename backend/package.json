@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch app/main.ts",
-    "build": "tsc && npx esbuild app/main.ts --bundle --platform=node --format=cjs --packages=external --outfile=api/index.cjs",
+    "build": "tsc",
     "start": "node dist/main.js",
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit"
