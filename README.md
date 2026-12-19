@@ -24,6 +24,8 @@
 
 Designed for **DevOps**, **Site Reliability Engineering (SRE)**, and **Cloud Infrastructure** teams.
 
+- **Live Deployment:** https://log-anomaly-explainer-app.vercel.app
+
 ---
 
 ## Features
